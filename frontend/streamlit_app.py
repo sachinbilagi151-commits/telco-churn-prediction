@@ -5,7 +5,15 @@ import streamlit as st
 
 st.set_page_config(page_title="Telco Churn Predictor", page_icon="📊", layout="centered")
 
-api_url = os.getenv("API_URL", "http://127.0.0.1:8000").strip().rstrip("/")
+api_url = os.getenv("API_URL")
+
+if not api_url:
+    try:
+        api_url = st.secrets["API_URL"]
+    except Exception:
+        api_url = "http://127.0.0.1:8000"
+
+api_url = api_url.strip().rstrip("/")
 
 st.title("Telco Customer Churn Predictor")
 st.write(
