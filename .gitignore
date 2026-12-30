@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.env
+*.log
+
+# Model and experiment outputs
+backend/telco-churn.joblib
+backend/mlruns/
+backend/mlflow.db
+
+# Streamlit secrets
+frontend/.streamlit/secrets.toml
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

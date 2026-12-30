@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: telco-churn-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12
